@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+.vs/
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+*.csproj
+*.sln
+*.user
+*.suo

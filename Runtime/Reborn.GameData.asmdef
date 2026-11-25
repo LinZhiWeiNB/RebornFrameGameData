@@ -1,0 +1,17 @@
+{
+  "name": "reborn.gamedata",
+  "rootNamespace": "RebornFrame.GameData",
+  "references": [
+    "reborn.protobuf",
+    "reborn.spell"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+option csharp_namespace = "RebornFrame.GameData";
+
+// 数据包文件不是这个消息本身。
+// 开头 4 字节是 RBPK，接着是 uint16 格式版本和 uint32 头长度，后面才是 GameDataHeader。
+// 条目只记录名字、种类和在头之后字节区里的位置。资源本体跟在头后面，不再拆开放到文件夹里。
+// 技能模块的 kind 是 "reborn.spell.module"，内容是 SpellModuleData。
+// 以后的 Spine、音效等沿用各自的 kind 追加条目。
+
+enum GameDataRole {
+  GAME_DATA_ROLE_UNKNOWN = 0;
+  GAME_DATA_ROLE_GAME = 1;
+  GAME_DATA_ROLE_MOD = 2;
+}
+
+message GameDataHeader {
+  string editor_version = 1;
+  GameDataRole role = 2;
+  string name = 3;
+  string description = 4;
+  string directory_name = 5;
+  string export_location = 6;
+  string mod_directory = 7;
+  repeated GameDataEntryHeader entries = 8;
+}
+
+message GameDataEntryHeader {
+  string key = 1;
+  string kind = 2;
+  uint64 offset = 3;
+  uint64 length = 4;
+}

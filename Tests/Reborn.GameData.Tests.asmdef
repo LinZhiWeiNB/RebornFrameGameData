@@ -1,0 +1,28 @@
+{
+  "name": "reborn.gamedata.tests",
+  "rootNamespace": "RebornFrame.GameData.Tests",
+  "references": [
+    "reborn.gamedata",
+    "reborn.spell"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Google.Protobuf.dll",
+    "FixedMathSharp.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

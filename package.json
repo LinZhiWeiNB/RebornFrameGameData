@@ -1,0 +1,18 @@
+{
+  "name": "com.reborn.gamedata",
+  "displayName": "游戏数据包",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "读取编辑器导出的单个数据包。技能模块以及以后的 Spine、音效等资源都在同一个文件里，并能区分游戏开发者数据和模组。",
+  "type": "library",
+  "hideInEditor": false,
+  "dependencies": {
+    "com.reborn.spell": "1.2.0",
+    "com.reborn.protobuf": "1.0.0"
+  },
+  "author": {
+    "name": "Reborn Studio",
+    "email": "435554532@qq.com",
+    "url": "https://github.com/LinZhiWeiNB"
+  }
+}
