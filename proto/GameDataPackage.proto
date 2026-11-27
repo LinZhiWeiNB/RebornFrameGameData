@@ -6,6 +6,9 @@ option csharp_namespace = "RebornFrame.GameData";
 // 开头 4 字节是 RBPK，接着是 uint16 格式版本和 uint32 头长度，后面才是 GameDataHeader。
 // 条目只记录名字、种类和在头之后字节区里的位置。资源本体跟在头后面，不再拆开放到文件夹里。
 // 技能模块的 kind 是 "reborn.spell.module"，内容是 SpellModuleData。
+// 粒子和动画的 AssetBundle 也放在条目里，kind 分别是
+// "reborn.particles.bundle" 和 "reborn.animation.bundle"。
+// 读取方用 GameDataBundles 解开包，只把预制体交给插件，不把 AssetBundle 的字节交给它们。
 // 以后的 Spine、音效等沿用各自的 kind 追加条目。
 
 enum GameDataRole {
@@ -23,6 +26,11 @@ message GameDataHeader {
   string export_location = 6;
   string mod_directory = 7;
   repeated GameDataEntryHeader entries = 8;
+
+  // 游戏数据包启用的渲染插件，按位标识。位与轨道本地编号对齐：
+  // 1<<1 粒子，1<<2 新版粒子，1<<4 Spine，1<<5 动画。
+  // 模组包不写这一项，读取方以游戏数据包为准。
+  uint32 render_plugins = 9;
 }
 
 message GameDataEntryHeader {

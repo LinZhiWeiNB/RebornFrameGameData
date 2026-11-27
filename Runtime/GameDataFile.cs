@@ -23,6 +23,24 @@ namespace RebornFrame.GameData
     {
         public const string SpellModuleKey = "spell-module";
         public const string SpellModule = "reborn.spell.module";
+
+        /// <summary>粒子 AssetBundle。内容由 GameDataBundles 解开，插件只接收预制体。</summary>
+        public const string ParticlesBundle = "reborn.particles.bundle";
+
+        /// <summary>动画 AssetBundle。内容由 GameDataBundles 解开，插件只接收预制体。</summary>
+        public const string AnimationBundle = "reborn.animation.bundle";
+    }
+
+    /// <summary>
+    /// 游戏数据包头里的渲染插件位。数值是 1 左移对应轨道的本地编号。
+    /// </summary>
+    public static class GameDataRenderPlugins
+    {
+        public const uint Particles = 1u << 1;
+        public const uint Vfx = 1u << 2;
+        public const uint Spine = 1u << 4;
+        public const uint Animation = 1u << 5;
+        public const uint All = Particles | Vfx | Spine | Animation;
     }
 
     /// <summary>
@@ -55,6 +73,7 @@ namespace RebornFrame.GameData
         public string DirectoryName { get; internal set; } = "";
         public string ExportLocation { get; internal set; } = "";
         public string ModDirectory { get; internal set; } = "";
+        public uint RenderPlugins { get; internal set; }
         public IReadOnlyList<GameDataEntryInfo> Entries { get; internal set; } = Array.Empty<GameDataEntryInfo>();
 
         public bool IsGame => Role == GameDataRole.Game;
@@ -116,6 +135,7 @@ namespace RebornFrame.GameData
         public string DirectoryName { get; set; } = "";
         public string ExportLocation { get; set; } = "";
         public string ModDirectory { get; set; } = "";
+        public uint RenderPlugins { get; set; }
         public List<GameDataEntry> Entries { get; } = new List<GameDataEntry>();
     }
 
@@ -459,6 +479,12 @@ namespace RebornFrame.GameData
             WriteString(output, 5, content.DirectoryName);
             WriteString(output, 6, content.ExportLocation);
             WriteString(output, 7, content.ModDirectory);
+            if (content.RenderPlugins != 0)
+            {
+                output.WriteTag(9, WireFormat.WireType.Varint);
+                output.WriteUInt32(content.RenderPlugins);
+            }
+
             for (int i = 0; i < stored.Count; i++)
             {
                 output.WriteTag(8, WireFormat.WireType.LengthDelimited);
@@ -528,6 +554,9 @@ namespace RebornFrame.GameData
                             break;
                         case 7:
                             info.ModDirectory = input.ReadString();
+                            break;
+                        case 9:
+                            info.RenderPlugins = input.ReadUInt32();
                             break;
                         case 8:
                             if (!DecodeEntry(input.ReadBytes(), out var entry, out error))
@@ -644,6 +673,7 @@ namespace RebornFrame.GameData
                 DirectoryName = info.DirectoryName,
                 ExportLocation = info.ExportLocation,
                 ModDirectory = info.ModDirectory,
+                RenderPlugins = info.RenderPlugins,
             };
         }
 
